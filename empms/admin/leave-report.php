@@ -42,7 +42,7 @@ include  'include/config.php';
                 <input class="form-control" type="date" name="fdate" id="fdate" placeholder="Enter From Date">
               </div>
 
-              <div class="form-group col-md-6">
+              <div class="form-group col-md-6"> 
                 <label class="control-label">To Date</label>
                 <input class="form-control" type="date" name="todate" id="todate" placeholder="Enter To Date">
               </div>

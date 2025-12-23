@@ -139,23 +139,29 @@ Values(:Department,:name,:salary,:AllowanceSalary,:totalsalary)";
 
 <!-- Script -->
 <script>
+  // Get employees dynamically based on department
   function getdistrict(val) {
     $.ajax({
       type: "POST",
       url: "ajaxfile.php",
-      data: 'Department=' + val,
+      data: {
+        Department: val
+      },
       success: function(data) {
         $("#name").html(data);
       }
     });
   }
-</script>
-<script>
-  $(function() {
-    $('#salary, #AllowanceSalary').keyup(function() {
-      var value1 = parseFloat($('#salary').val()) || 0;
-      var value2 = parseFloat($('#AllowanceSalary').val()) || 0;
-      $('#totalsalary').val(value1 + value2);
-    });
+
+  // Live calculation of total salary
+  $(document).ready(function() {
+    function calculateTotal() {
+      let salary = parseFloat($('#salary').val()) || 0;
+      let allowance = parseFloat($('#AllowanceSalary').val()) || 0;
+      $('#totalsalary').val(salary + allowance);
+    }
+
+    // Trigger on typing or value change
+    $('#salary, #AllowanceSalary').on('input', calculateTotal);
   });
 </script>
